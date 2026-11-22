@@ -1301,22 +1301,22 @@ export type ALL_SHOWCASES_QUERY_RESULT = {
 export type SITEMAP_QUERY_RESULT = Array<
   | {
       _type: "blog";
-      slug: string | null;
+      slug: string;
       _updatedAt: string;
     }
   | {
       _type: "page";
-      slug: string | null;
+      slug: string;
       _updatedAt: string;
     }
   | {
       _type: "project";
-      slug: string | null;
+      slug: string;
       _updatedAt: string;
     }
   | {
       _type: "showcase";
-      slug: string | null;
+      slug: string;
       _updatedAt: string;
     }
 >;
