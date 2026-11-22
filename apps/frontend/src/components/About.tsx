@@ -1,5 +1,4 @@
 import type { HOMEPAGE_QUERY_RESULT } from "@repo/shared";
-import { linkOptions } from "@tanstack/react-router";
 import { LinkedInIcon } from "@/components/icons/LinkedInIcon";
 import { BlueSkyIcon } from "./icons/BlueSkyIcon";
 import { EmailIcon } from "./icons/EmailIcon";

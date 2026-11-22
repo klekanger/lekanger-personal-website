@@ -1,9 +1,4 @@
-import type {
-  FactItem,
-  HeroText,
-  TypewriterItem,
-  UseTypeWriterOpts,
-} from "@repo/shared";
+import type { HeroText, TypewriterItem, UseTypeWriterOpts } from "@repo/shared";
 import { useTypewriterSequence } from "#/hooks/useTypewriter";
 import { cn } from "#/lib/utils";
 

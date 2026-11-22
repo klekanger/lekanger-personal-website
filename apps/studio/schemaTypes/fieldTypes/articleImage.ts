@@ -1,5 +1,5 @@
 import { ImageIcon } from "@sanity/icons/Image";
-import { defineField, defineType, PreviewValue } from "sanity";
+import { defineField, defineType, type PreviewValue } from "sanity";
 
 export const articleImage = defineType({
   name: "articleImage",

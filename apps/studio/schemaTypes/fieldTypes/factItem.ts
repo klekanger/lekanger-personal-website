@@ -1,5 +1,5 @@
 import { BlockElementIcon } from "@sanity/icons/BlockElement";
-import { defineArrayMember, defineField, defineType } from "sanity";
+import { defineField, defineType } from "sanity";
 
 export const factItem = defineType({
   name: "factItem",
