@@ -10,7 +10,17 @@ import {
 } from "@tanstack/react-router";
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 import { Analytics } from "@vercel/analytics/react";
+import {
+  ConsentBanner,
+  ConsentDialog,
+  ConsentRoot,
+  type ConsentRootProps,
+  ConsentTheme,
+  consentPrefetchHead,
+} from "c15t/tanstack-start";
 import { loadSanityQuery } from "#/lib/sanity/loader";
+import { CONSENT_BACKEND_URL } from "@/lib/consentBackend";
+import { consentTheme } from "@/lib/consentTheme";
 import { SETTINGS_QUERY } from "@/lib/sanity/queries/settingsQuery";
 import {
   absoluteUrl,
@@ -29,6 +39,27 @@ interface MyRouterContext {
 
 const OG_IMAGE = absoluteUrl(ogDefaultImage);
 const OG_IMAGE_ALT = "Portrett av Kurt Lekanger";
+
+const consentOptions = {
+  // Norwegian whatever the browser's language, and the site's own colours.
+  overrides: { language: "nb" },
+  colorScheme: "light",
+  theme: consentTheme,
+  i18n: {
+    messages: {
+      nb: {
+        consentGate: {
+          title:
+            "Videoen kommer fra YouTube og vises når du godtar informasjonskapsler for markedsføring.",
+          actionButton: "Endre cookie-innstillinger",
+          loading: "Laster video …",
+          error: "Videoen kunne ikke lastes.",
+          policyBlocked: "Videoen er ikke tilgjengelig.",
+        },
+      },
+    },
+  },
+} satisfies ConsentRootProps["options"];
 
 export const Route = createRootRouteWithContext<MyRouterContext>()({
   loader: async ({ context }) => {
@@ -111,6 +142,8 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
         },
         { rel: "manifest", href: "/site.webmanifest" },
       ],
+      // Starts the browser's consent request while <head> is parsed.
+      ...consentPrefetchHead({ backendURL: CONSENT_BACKEND_URL }),
     };
   },
   component: RootComponent,
@@ -132,13 +165,20 @@ function RootDocument({ children }: { children: React.ReactNode }) {
       </head>
       <body className="bg-border py-4 sm:py-8">
         <Analytics />
-        <div className="sticky top-0 z-50 m-auto max-w-6xl">
-          <Header />
-        </div>
-        <div className="wrap-anywhere m-auto flex min-h-dvh max-w-6xl flex-col bg-background px-4 selection:bg-foreground selection:text-background sm:px-8">
-          <main className="grow">{children}</main>
-          <Footer />
-        </div>
+        <ConsentTheme theme={consentTheme} />
+        {/* Pages are cached with ISR and shared by every visitor, so consent is
+            resolved in the browser: an empty state, no consent loader. */}
+        <ConsentRoot state={{}} options={consentOptions}>
+          <div className="sticky top-0 z-50 m-auto max-w-6xl">
+            <Header />
+          </div>
+          <div className="wrap-anywhere m-auto flex min-h-dvh max-w-6xl flex-col bg-background px-4 selection:bg-foreground selection:text-background sm:px-8">
+            <main className="grow">{children}</main>
+            <Footer />
+          </div>
+          <ConsentBanner />
+          <ConsentDialog />
+        </ConsentRoot>
         <TanStackDevtools
           config={{
             position: "bottom-right",
