@@ -41,6 +41,7 @@ const OG_IMAGE = absoluteUrl(ogDefaultImage);
 const OG_IMAGE_ALT = "Portrett av Kurt Lekanger";
 
 const consentOptions = {
+  consentCategories: ["necessary", "marketing"],
   overrides: { language: "nb" },
   colorScheme: "light",
   theme: consentTheme,
@@ -54,6 +55,17 @@ const consentOptions = {
           loading: "Laster video …",
           error: "Videoen kunne ikke lastes.",
           policyBlocked: "Videoen er ikke tilgjengelig.",
+        },
+        cookieBanner: {
+          title: "Jeg er opptatt av personvern",
+          description:
+            "Dette nettstedet bruker minimalt med cookies, men artikler kan inneholde innhold fra tredjepart – som YouTube. Dette er tjenester som kan sette egne cookies.",
+        },
+        consentTypes: {
+          marketing: {
+            description:
+              "Disse informasjonskapslene brukes til å levere relevante annonser og spore deres effektivitet. Embeddet innhold fra for eksempel YouTube eller X setter også denne typen cookies.",
+          },
         },
       },
     },
