@@ -41,7 +41,6 @@ const OG_IMAGE = absoluteUrl(ogDefaultImage);
 const OG_IMAGE_ALT = "Portrett av Kurt Lekanger";
 
 const consentOptions = {
-  // Norwegian whatever the browser's language, and the site's own colours.
   overrides: { language: "nb" },
   colorScheme: "light",
   theme: consentTheme,
@@ -50,7 +49,7 @@ const consentOptions = {
       nb: {
         consentGate: {
           title:
-            "Videoen kommer fra YouTube og vises når du godtar informasjonskapsler for markedsføring.",
+            "Dette innholdet vises når du godtar informasjonskapsler for {category}.",
           actionButton: "Endre cookie-innstillinger",
           loading: "Laster video …",
           error: "Videoen kunne ikke lastes.",
@@ -166,8 +165,6 @@ function RootDocument({ children }: { children: React.ReactNode }) {
       <body className="bg-border py-4 sm:py-8">
         <Analytics />
         <ConsentTheme theme={consentTheme} />
-        {/* Pages are cached with ISR and shared by every visitor, so consent is
-            resolved in the browser: an empty state, no consent loader. */}
         <ConsentRoot state={{}} options={consentOptions}>
           <div className="sticky top-0 z-50 m-auto max-w-6xl">
             <Header />

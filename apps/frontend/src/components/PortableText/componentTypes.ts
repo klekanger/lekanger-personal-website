@@ -14,21 +14,34 @@ import type { SanityQueries } from "@sanity/client";
  * member name, not the referenced type, becomes the stored `_type`. Schema
  * extraction drops that rename and inlines the referenced type, so the generated
  * union claims `_type: "youtube"` for documents that really carry
- * `_type: "YouTube"`. The PascalCase names are load-bearing: production content
- * is already published with them, so the schema cannot be renamed to match.
+ * `_type: "YouTube"`. The PascalCase names are load-bearing: content is already
+ * published with them, so the schema cannot be renamed to match.
+ *
+ * Each value is a union because the same type is stored under two names:
+ * `projectPortableText` registers `youtube` / `twitter` without a rename, so
+ * project bodies store the lowercase `_type` while blog bodies store the
+ * PascalCase one — and both share one member of the query union.
  *
  * Remove an entry here once TypeGen preserves the array member name.
  */
 type StoredTypeNames = {
-  youtube: "YouTube";
-  twitter: "Twitter";
+  youtube: "YouTube" | "youtube";
+  twitter: "Twitter" | "twitter";
 };
+
+/**
+ * Gives `TValue` the `_type` `TName`, as one union member per name, so
+ * `Extract<…, { _type: "youtube" }>` still picks out a single member.
+ */
+type Restamp<TValue, TName> = TName extends string
+  ? Omit<TValue, "_type"> & { _type: TName }
+  : never;
 
 /** Re-stamps `_type` on the members TypeGen misnames — see `StoredTypeNames`. */
 type WithStoredTypeName<TValue> = TValue extends {
   _type: infer TType extends keyof StoredTypeNames;
 }
-  ? Omit<TValue, "_type"> & { _type: StoredTypeNames[TType] }
+  ? Restamp<TValue, StoredTypeNames[TType]>
   : TValue;
 
 /**

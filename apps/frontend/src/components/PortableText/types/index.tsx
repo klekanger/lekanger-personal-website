@@ -27,7 +27,9 @@ const LazyYouTubeSerializer = lazy(() =>
 );
 
 const TwitterSerializer = (
-  props: PortableTextTypeComponentProps<PortableTextValueOfType<"Twitter">>,
+  props: PortableTextTypeComponentProps<
+    PortableTextValueOfType<"Twitter" | "twitter">
+  >,
 ) => {
   return (
     <Suspense
@@ -60,7 +62,9 @@ const CodeSerializer = (props: PortableTextTypeComponentProps<Code>) => {
 };
 
 const YouTubeSerializer = (
-  props: PortableTextTypeComponentProps<PortableTextValueOfType<"YouTube">>,
+  props: PortableTextTypeComponentProps<
+    PortableTextValueOfType<"YouTube" | "youtube">
+  >,
 ) => {
   return (
     <Suspense fallback={<div className="mt-8 mb-8 aspect-video" />}>
@@ -73,8 +77,12 @@ export const types = {
   image: ArticleImageSerializer,
   figure: ArticleImageSerializer,
   articleImage: ArticleImageSerializer,
+  // Blog bodies store PascalCase `_type`s, project bodies lowercase — see
+  // `StoredTypeNames`.
   YouTube: YouTubeSerializer,
+  youtube: YouTubeSerializer,
   Twitter: TwitterSerializer,
+  twitter: TwitterSerializer,
   code: CodeSerializer,
   htmlEmbed: HtmlEmbedSerializer,
 } satisfies StrictComponents["types"];
