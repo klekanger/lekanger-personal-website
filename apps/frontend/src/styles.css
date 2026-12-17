@@ -70,6 +70,8 @@
   --c64-orange-pale: #d79b75;
   --c64-green-pale: #6cba64;
   --c64-gray-pale: #a8a8a8;
+
+  --consent-dialog-max-width: 32rem;
 }
 
 @theme {

@@ -1,11 +1,11 @@
 import tailwindcss from "@tailwindcss/vite";
 import { devtools } from "@tanstack/devtools-vite";
-
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
-
 import viteReact from "@vitejs/plugin-react";
+import { consentManifest } from "c15t/tanstack-start/build";
 import { nitro } from "nitro/vite";
 import { defineConfig } from "vite";
+import { CONSENT_BACKEND_URL } from "./src/lib/consentBackend";
 
 const config = defineConfig({
   resolve: { tsconfigPaths: true },
@@ -40,6 +40,7 @@ const config = defineConfig({
       },
     }),
     tailwindcss(),
+    consentManifest({ backendURL: CONSENT_BACKEND_URL }),
     tanstackStart(),
     viteReact(),
   ],
